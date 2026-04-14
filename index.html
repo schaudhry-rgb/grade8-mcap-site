@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8th Grade Maryland Math MCAP Study Site</title>
+  <style>
+    :root {
+      --purple: #5b3f99;
+      --purple-dark: #432c77;
+      --blue: #dff3ff;
+      --blue-strong: #9ed8ff;
+      --gold: #f2c94c;
+      --gold-dark: #c79b1a;
+      --white: #ffffff;
+      --bg: #f7fbff;
+      --text: #1f2d3d;
+      --muted: #5b6777;
+      --success: #1f8b4c;
+      --error: #c0392b;
+      --card-shadow: 0 10px 30px rgba(42, 25, 84, 0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef7ff 0%, #f9f4ff 50%, #fffdf6 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e7e7ef;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .site-mini-title {
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+
+    .top-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-links a {
+      text-decoration: none;
+      color: var(--purple-dark);
+      background: #f3ecff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: 1px solid #e2d6ff;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--purple) 0%, #7f63c9 55%, #95d9ff 100%);
+      color: white;
+      padding: 44px 20px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -70px auto;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.1;
+    }
+
+    .hero p.tagline {
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hero p.desc {
+      max-width: 720px;
+      margin: 0;
+      font-size: 1rem;
+      color: #f9fbff;
+    }
+
+    .progress-card {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .progress-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tracker-box {
+      background: rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .tracker-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      background: rgba(255,255,255,0.3);
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold) 0%, #ffe48f 100%);
+      transition: width 0.3s ease;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 22px;
+      border: 1px solid #ece8fb;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      color: var(--purple-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff3c9;
+      color: #6d5704;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .topic {
+      margin: 22px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .topic-header h2 {
+      margin-bottom: 8px;
+    }
+
+    .topic-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:hover { opacity: 0.95; }
+    button:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--purple);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #eef6ff;
+      color: var(--purple-dark);
+      border: 1px solid #d7e9ff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #3d3200;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 18px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .example {
+      background: linear-gradient(180deg, #f9f7ff 0%, #ffffff 100%);
+      border: 1px solid #e7defd;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .example h4, .practice-item h4 {
+      margin: 0 0 8px;
+      color: var(--purple-dark);
+    }
+
+    .practice-area {
+      display: grid;
+      gap: 12px;
+    }
+
+    .practice-item {
+      border: 1px solid #dfeeff;
+      background: linear-gradient(180deg, #fcfeff 0%, #f5fbff 100%);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .practice-item input[type="text"],
+    .practice-item textarea,
+    .quiz-question input[type="text"],
+    .quiz-question textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #c8d7e6;
+      margin-top: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    .tf-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #dce9f8;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .practice-buttons,
+    .quiz-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.success {
+      display: block;
+      background: #e9f9ef;
+      color: var(--success);
+      border: 1px solid #bfe7cc;
+    }
+
+    .feedback.error {
+      display: block;
+      background: #fff1ef;
+      color: var(--error);
+      border: 1px solid #f0c4be;
+    }
+
+    .hint {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff8e2;
+      border: 1px solid #f3dea2;
+      color: #6c5400;
+      display: none;
+    }
+
+    .topic-status {
+      font-weight: 700;
+      color: var(--purple-dark);
+      background: #f4eeff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .tips-list li {
+      margin-bottom: 8px;
+    }
+
+    .quiz-section .quiz-question {
+      margin-bottom: 14px;
+      padding: 16px;
+      border: 1px solid #e5e1f8;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fdfcff 0%, #f7fbff 100%);
+    }
+
+    .score-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #eefaf3;
+      border: 1px solid #cce9d7;
+      display: none;
+    }
+
+    .footer-note {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    code.inline {
+      background: #f4f0ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .intro-grid,
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="site-mini-title">8th Grade Maryland Math MCAP Study Site</div>
+      <div class="top-links">
+        <a href="#ratios">Ratios</a>
+        <a href="#rational">Rational Numbers</a>
+        <a href="#equations">Equations</a>
+        <a href="#geometry">Geometry</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#coordinate">Coordinate Plane</a>
+        <a href="#wordproblems">Word Problems</a>
+        <a href="#final-quiz">Final Quiz</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>8th Grade Maryland Math MCAP Study Site</h1>
+        <p class="tagline">Study. Practice. Build Confidence.</p>
+        <p class="desc">Use this page to review key 8th grade math skills, work through examples, and practice MCAP-style questions on your own. Read carefully, show your thinking, and keep going even if a question feels hard at first.</p>
+      </div>
+      <div class="progress-card">
+        <h2>Progress Tracker</h2>
+        <div class="tracker-grid">
+          <div class="tracker-box">
+            <div class="tracker-num" id="correctCount">0</div>
+            <div>Correct</div>
+          </div>
+          <div class="tracker-box">
+            <div class="tracker-num" id="answeredCount">0</div>
+            <div>Answered</div>
+          </div>
+          <div class="tracker-box">
+            <div class="tracker-num" id="remainingCount">21</div>
+            <div>Remaining</div>
+          </div>
+          <div class="tracker-box">
+            <div class="tracker-num" id="percentCount">0%</div>
+            <div>Accuracy</div>
+          </div>
+        </div>
+        <div><strong>Total Practice Questions:</strong> <span id="totalPractice">29</span></div>
+        <div class="progress-wrap" aria-label="Progress bar">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-grid">
+      <div class="card">
+        <div class="badge">How to Use This Site</div>
+        <h2>Work Like a Test-Ready Mathematician</h2>
+        <ul>
+          <li>Read the skill notes first.</li>
+          <li>Study each worked example step by step.</li>
+          <li>Try the practice on your own before opening a hint.</li>
+          <li>Use the reset button if you want a fresh start on a topic.</li>
+          <li>Finish with the final mixed quiz.</li>
+        </ul>
+      </div>
+      <div class="card" id="test-day-tips">
+        <div class="badge">Test Day Tips</div>
+        <h2>MCAP Test Day Tips</h2>
+        <ul class="tips-list">
+          <li>Circle or note important numbers and words in the question.</li>
+          <li>Ask yourself, “What is the problem really asking me to find?”</li>
+          <li>Use scratch paper for tables, equations, and drawings.</li>
+          <li>Estimate first so your answer makes sense.</li>
+          <li>For multi-step questions, do one step at a time.</li>
+          <li>Check units, signs, and labels before moving on.</li>
+          <li>If you get stuck, use what you know and keep going.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="topic card" id="ratios" data-topic="ratios">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 1</div>
+          <h2>Ratios &amp; Proportional Relationships</h2>
+          <div class="topic-status" id="status-ratios">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('ratios')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>A proportional relationship has a constant rate.</li>
+            <li>You can compare values using tables, graphs, equations, and words.</li>
+            <li>In a proportional relationship, <code class="inline">y = kx</code>.</li>
+            <li>The constant of proportionality tells how much one quantity changes compared to another.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Find the constant of proportionality</h4>
+            <p>A store sells 4 notebooks for $6. What is the cost per notebook?</p>
+            <ol>
+              <li>Write the ratio as cost ÷ number of notebooks: <strong>6 ÷ 4</strong>.</li>
+              <li>Simplify: <strong>1.5</strong>.</li>
+              <li>The constant of proportionality is <strong>$1.50 per notebook</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Use an equation</h4>
+            <p>A bike travels 12 miles in 2 hours at a constant speed.</p>
+            <ol>
+              <li>Find the unit rate: <strong>12 ÷ 2 = 6</strong>.</li>
+              <li>Use <code class="inline">y = kx</code>, where <em>k</em> is the rate.</li>
+              <li>The equation is <strong>y = 6x</strong>.</li>
+              <li>After 5 hours, the bike travels <strong>30 miles</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>8 pencils cost $4. What is the cost for 1 pencil?</p>
+              <input type="text" id="ratios-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('ratios-q1', '0.5', 'ratios-f1', 'ratios-h1', ['0.5','.5','$0.50','0.50'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('ratios-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="ratios-f1"></div>
+              <div class="hint" id="ratios-h1">Divide 4 by 8. Each pencil costs <strong>$0.50</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p>If <code class="inline">y = 3x</code>, then the relationship is proportional.</p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="ratios-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="ratios-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('ratios-q2', 'true', 'ratios-f2', 'ratios-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('ratios-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="ratios-f2"></div>
+              <div class="hint" id="ratios-h2">Yes. It matches the form <strong>y = kx</strong>, so it is proportional.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>A recipe uses 2 cups of flour for 3 batches of muffins. How many cups of flour are needed for 6 batches?</p>
+              <textarea id="ratios-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('ratios-q3', ['4'], 'ratios-f3', 'ratios-h3')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('ratios-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="ratios-f3"></div>
+              <div class="hint" id="ratios-h3">6 batches is double 3 batches, so double 2 cups. The answer is <strong>4 cups</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic card" id="rational" data-topic="rational">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 2</div>
+          <h2>Rational Numbers</h2>
+          <div class="topic-status" id="status-rational">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('rational')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>Rational numbers include positive and negative fractions, decimals, and integers.</li>
+            <li>Use a number line to compare values.</li>
+            <li>Remember integer rules when adding, subtracting, multiplying, and dividing.</li>
+            <li>A negative minus a positive moves farther left on the number line.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Add integers</h4>
+            <p>Find <strong>-7 + 11</strong>.</p>
+            <ol>
+              <li>Start at -7 on the number line.</li>
+              <li>Move 11 spaces right.</li>
+              <li>You land on <strong>4</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Multiply signed numbers</h4>
+            <p>Find <strong>-3 × 5</strong>.</p>
+            <ol>
+              <li>A negative times a positive is negative.</li>
+              <li>3 × 5 = 15.</li>
+              <li>The answer is <strong>-15</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>Find <strong>-8 + 3</strong>.</p>
+              <input type="text" id="rational-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('rational-q1', '-5', 'rational-f1', 'rational-h1', ['-5'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('rational-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="rational-f1"></div>
+              <div class="hint" id="rational-h1">Start at -8 and move 3 units right. You land on <strong>-5</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p>The number <strong>-2.5</strong> is a rational number.</p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="rational-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="rational-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('rational-q2', 'true', 'rational-f2', 'rational-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('rational-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="rational-f2"></div>
+              <div class="hint" id="rational-h2">True. It can be written as the fraction <strong>-5/2</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>Which is greater: <strong>-1/2</strong> or <strong>-0.8</strong>?</p>
+              <textarea id="rational-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('rational-q3', ['-1/2','-0.5','greater'], 'rational-f3', 'rational-h3', true)">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('rational-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="rational-f3"></div>
+              <div class="hint" id="rational-h3">Change <strong>-1/2</strong> to <strong>-0.5</strong>. Since -0.5 is to the right of -0.8, <strong>-1/2 is greater</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic card" id="equations" data-topic="equations">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 3</div>
+          <h2>Expressions, Equations, &amp; Inequalities</h2>
+          <div class="topic-status" id="status-equations">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('equations')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>Use the distributive property to simplify expressions.</li>
+            <li>Solve equations by doing the same thing to both sides.</li>
+            <li>Combine like terms when possible.</li>
+            <li>When multiplying or dividing an inequality by a negative, flip the inequality sign.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Solve an equation</h4>
+            <p>Solve <strong>2x + 5 = 17</strong>.</p>
+            <ol>
+              <li>Subtract 5 from both sides: <strong>2x = 12</strong>.</li>
+              <li>Divide both sides by 2: <strong>x = 6</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Use distribution</h4>
+            <p>Simplify <strong>3(x + 4)</strong>.</p>
+            <ol>
+              <li>Multiply 3 by x: <strong>3x</strong>.</li>
+              <li>Multiply 3 by 4: <strong>12</strong>.</li>
+              <li>The simplified expression is <strong>3x + 12</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>Solve: <strong>5x = 35</strong></p>
+              <input type="text" id="equations-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('equations-q1', '7', 'equations-f1', 'equations-h1', ['7'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('equations-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="equations-f1"></div>
+              <div class="hint" id="equations-h1">Divide both sides by 5. The answer is <strong>7</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p><strong>4(y + 2) = 4y + 8</strong></p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="equations-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="equations-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('equations-q2', 'true', 'equations-f2', 'equations-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('equations-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="equations-f2"></div>
+              <div class="hint" id="equations-h2">True. Distribute the 4 to both terms inside the parentheses.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>Solve the inequality: <strong>x - 4 &gt; 9</strong></p>
+              <textarea id="equations-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('equations-q3', ['x > 13','13'], 'equations-f3', 'equations-h3')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('equations-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="equations-f3"></div>
+              <div class="hint" id="equations-h3">Add 4 to both sides. The solution is <strong>x &gt; 13</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic card" id="geometry" data-topic="geometry">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 4</div>
+          <h2>Geometry</h2>
+          <div class="topic-status" id="status-geometry">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('geometry')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>Know the formulas for area, volume, and the Pythagorean Theorem.</li>
+            <li>Use angle relationships to find missing angle measures.</li>
+            <li>Rigid transformations include translations, reflections, and rotations.</li>
+            <li>Congruent figures match in size and shape.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Use the Pythagorean Theorem</h4>
+            <p>A right triangle has legs 6 and 8. Find the hypotenuse.</p>
+            <ol>
+              <li>Use <strong>a² + b² = c²</strong>.</li>
+              <li>6² + 8² = 36 + 64 = 100.</li>
+              <li><strong>c = 10</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Find the volume</h4>
+            <p>A rectangular prism has length 5, width 3, and height 4.</p>
+            <ol>
+              <li>Use <strong>V = lwh</strong>.</li>
+              <li>5 × 3 × 4 = 60.</li>
+              <li>The volume is <strong>60 cubic units</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>A right triangle has legs 9 and 12. What is the hypotenuse?</p>
+              <input type="text" id="geometry-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('geometry-q1', '15', 'geometry-f1', 'geometry-h1', ['15'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('geometry-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="geometry-f1"></div>
+              <div class="hint" id="geometry-h1">9² + 12² = 81 + 144 = 225, and √225 = <strong>15</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p>A translation changes the size of a figure.</p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="geometry-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="geometry-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('geometry-q2', 'false', 'geometry-f2', 'geometry-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('geometry-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="geometry-f2"></div>
+              <div class="hint" id="geometry-h2">False. A translation slides a figure. It does not change the size.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>A prism has length 7, width 2, and height 5. What is the volume?</p>
+              <textarea id="geometry-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('geometry-q3', ['70'], 'geometry-f3', 'geometry-h3')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('geometry-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="geometry-f3"></div>
+              <div class="hint" id="geometry-h3">Use <strong>V = lwh</strong>. 7 × 2 × 5 = <strong>70</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic card" id="statistics" data-topic="statistics">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 5</div>
+          <h2>Statistics &amp; Probability</h2>
+          <div class="topic-status" id="status-statistics">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('statistics')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>Use mean, median, and range to describe a set of data.</li>
+            <li>Look for clusters, gaps, and outliers in graphs.</li>
+            <li>Probability compares favorable outcomes to total outcomes.</li>
+            <li>Probabilities can be written as fractions, decimals, or percents.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Find the mean</h4>
+            <p>Find the mean of 4, 6, 8, 10.</p>
+            <ol>
+              <li>Add the numbers: 4 + 6 + 8 + 10 = 28.</li>
+              <li>Divide by 4 values: 28 ÷ 4 = <strong>7</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Find probability</h4>
+            <p>A bag has 3 red marbles and 2 blue marbles. What is the probability of picking blue?</p>
+            <ol>
+              <li>Total marbles = 5.</li>
+              <li>Blue marbles = 2.</li>
+              <li>Probability = <strong>2/5</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>Find the mean of <strong>2, 4, 6, 8</strong>.</p>
+              <input type="text" id="statistics-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('statistics-q1', '5', 'statistics-f1', 'statistics-h1', ['5'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('statistics-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="statistics-f1"></div>
+              <div class="hint" id="statistics-h1">Add to get 20, then divide by 4. The mean is <strong>5</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p>The probability of an event can be greater than 1.</p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="statistics-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="statistics-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('statistics-q2', 'false', 'statistics-f2', 'statistics-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('statistics-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="statistics-f2"></div>
+              <div class="hint" id="statistics-h2">False. Probability is always between <strong>0 and 1</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>A spinner has 8 equal sections. 3 are green. What is the probability of landing on green?</p>
+              <textarea id="statistics-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('statistics-q3', ['3/8','0.375'], 'statistics-f3', 'statistics-h3')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('statistics-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="statistics-f3"></div>
+              <div class="hint" id="statistics-h3">Probability = favorable ÷ total = <strong>3/8</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic card" id="coordinate" data-topic="coordinate">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 6</div>
+          <h2>Coordinate Plane</h2>
+          <div class="topic-status" id="status-coordinate">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('coordinate')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>Points on the coordinate plane are written as <code class="inline">(x, y)</code>.</li>
+            <li>The x-coordinate tells left or right. The y-coordinate tells up or down.</li>
+            <li>You can identify slope from graphs, tables, or ordered pairs.</li>
+            <li>Linear relationships have a constant rate of change.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Find slope</h4>
+            <p>Find the slope between (2, 3) and (5, 9).</p>
+            <ol>
+              <li>Use <strong>(change in y) ÷ (change in x)</strong>.</li>
+              <li>9 - 3 = 6 and 5 - 2 = 3.</li>
+              <li>Slope = 6 ÷ 3 = <strong>2</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Interpret a point</h4>
+            <p>The point (4, -2) means:</p>
+            <ol>
+              <li>Move 4 units right on the x-axis.</li>
+              <li>Move 2 units down on the y-axis.</li>
+              <li>Plot the point at <strong>(4, -2)</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>What is the slope between the points (1, 2) and (3, 6)?</p>
+              <input type="text" id="coordinate-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('coordinate-q1', '2', 'coordinate-f1', 'coordinate-h1', ['2'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('coordinate-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="coordinate-f1"></div>
+              <div class="hint" id="coordinate-h1">Change in y = 4 and change in x = 2. So slope = <strong>2</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p>The point <strong>(-3, 4)</strong> is 3 units left and 4 units up.</p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="coordinate-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="coordinate-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('coordinate-q2', 'true', 'coordinate-f2', 'coordinate-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('coordinate-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="coordinate-f2"></div>
+              <div class="hint" id="coordinate-h2">True. Negative x means left, and positive y means up.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>Point A is at (2, 5). If it moves 3 units right and 2 units down, what are the new coordinates?</p>
+              <textarea id="coordinate-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('coordinate-q3', ['(5,3)','5,3'], 'coordinate-f3', 'coordinate-h3')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('coordinate-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="coordinate-f3"></div>
+              <div class="hint" id="coordinate-h3">Add 3 to x and subtract 2 from y. The new point is <strong>(5, 3)</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic card" id="wordproblems" data-topic="wordproblems">
+      <div class="topic-header">
+        <div>
+          <div class="badge">Topic 7</div>
+          <h2>Word Problems &amp; Test Strategies</h2>
+          <div class="topic-status" id="status-wordproblems">0 of 3 correct</div>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-secondary" onclick="resetTopic('wordproblems')">Reset This Topic</button>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div>
+          <h3>What You Need to Know</h3>
+          <ul>
+            <li>Read the full question before solving.</li>
+            <li>Underline or list the important facts.</li>
+            <li>Decide which operation or math idea fits the situation.</li>
+            <li>Always check whether your answer is reasonable.</li>
+          </ul>
+          <h3>Worked Examples</h3>
+          <div class="example">
+            <h4>Example 1: Multi-step problem</h4>
+            <p>A student reads 18 pages on Monday and 24 pages on Tuesday. The book has 70 pages. How many pages are left?</p>
+            <ol>
+              <li>Find pages read: 18 + 24 = 42.</li>
+              <li>Find pages left: 70 - 42 = <strong>28</strong>.</li>
+            </ol>
+          </div>
+          <div class="example">
+            <h4>Example 2: Percent problem</h4>
+            <p>A shirt costs $40 and is on sale for 25% off. What is the discount?</p>
+            <ol>
+              <li>Turn 25% into 0.25.</li>
+              <li>Multiply: 40 × 0.25 = <strong>10</strong>.</li>
+              <li>The discount is <strong>$10</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <div class="practice-area">
+            <div class="practice-item">
+              <h4>1. Input</h4>
+              <p>A movie starts at 3:15 PM and lasts 2 hours. What time does it end?</p>
+              <input type="text" id="wordproblems-q1" placeholder="Type your answer" />
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkQuestion('wordproblems-q1', '5:15', 'wordproblems-f1', 'wordproblems-h1', ['5:15','5:15 pm','5:15pm'])">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('wordproblems-h1')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="wordproblems-f1"></div>
+              <div class="hint" id="wordproblems-h1">Add 2 hours to 3:15 PM. The movie ends at <strong>5:15 PM</strong>.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>2. True or False</h4>
+              <p>A good test strategy is to skip checking your work so you can finish faster.</p>
+              <div class="tf-group">
+                <label class="tf-choice"><input type="radio" name="wordproblems-q2" value="true"> True</label>
+                <label class="tf-choice"><input type="radio" name="wordproblems-q2" value="false"> False</label>
+              </div>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkRadio('wordproblems-q2', 'false', 'wordproblems-f2', 'wordproblems-h2')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('wordproblems-h2')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="wordproblems-f2"></div>
+              <div class="hint" id="wordproblems-h2">False. Checking your work helps catch simple mistakes.</div>
+            </div>
+
+            <div class="practice-item">
+              <h4>3. Short Response</h4>
+              <p>A phone costs $120. It is on sale for 15% off. How much is the discount?</p>
+              <textarea id="wordproblems-q3" placeholder="Explain or type your answer"></textarea>
+              <div class="practice-buttons">
+                <button class="btn-primary" onclick="checkContains('wordproblems-q3', ['18'], 'wordproblems-f3', 'wordproblems-h3')">Check Answer</button>
+                <button class="btn-gold" onclick="toggleHint('wordproblems-h3')">Show Answer / Hint</button>
+              </div>
+              <div class="feedback" id="wordproblems-f3"></div>
+              <div class="hint" id="wordproblems-h3">Find 15% of 120: 0.15 × 120 = <strong>18</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card quiz-section" id="final-quiz">
+      <div class="badge">Final Quiz</div>
+      <h2>Mixed MCAP-Style Final Quiz</h2>
+      <p>Try these questions without looking back first. Then check your score and feedback at the end.</p>
+
+      <div class="quiz-question">
+        <strong>1.</strong> A car travels 180 miles in 3 hours. What is the unit rate in miles per hour?
+        <input type="text" id="quiz1" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>2.</strong> Solve: <strong>-9 + 14</strong>
+        <input type="text" id="quiz2" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>3.</strong> Solve: <strong>3x + 4 = 19</strong>
+        <input type="text" id="quiz3" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>4.</strong> A right triangle has legs 5 and 12. What is the hypotenuse?
+        <input type="text" id="quiz4" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>5.</strong> Find the mean of <strong>7, 9, 10, 14</strong>.
+        <input type="text" id="quiz5" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>6.</strong> What is the slope between (2, 1) and (6, 9)?
+        <input type="text" id="quiz6" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>7.</strong> A pair of headphones costs $80 and is on sale for 25% off. What is the discount?
+        <input type="text" id="quiz7" placeholder="Type your answer" />
+      </div>
+
+      <div class="quiz-question">
+        <strong>8.</strong> True or False: The equation <strong>y = 4x + 2</strong> represents a proportional relationship.
+        <div class="tf-group">
+          <label class="tf-choice"><input type="radio" name="quiz8" value="true"> True</label>
+          <label class="tf-choice"><input type="radio" name="quiz8" value="false"> False</label>
+        </div>
+      </div>
+
+      <div class="quiz-buttons">
+        <button class="btn-primary" onclick="gradeQuiz()">Submit Final Quiz</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Reset Final Quiz</button>
+      </div>
+
+      <div class="score-box" id="quizResults"></div>
+    </section>
+
+    <div class="footer-note">
+      Built for independent student practice. Read carefully, try your best, and keep building confidence.
+    </div>
+  </main>
+
+  <script>
+    const topicQuestionIds = {
+      ratios: ['ratios-q1', 'ratios-q2', 'ratios-q3'],
+      rational: ['rational-q1', 'rational-q2', 'rational-q3'],
+      equations: ['equations-q1', 'equations-q2', 'equations-q3'],
+      geometry: ['geometry-q1', 'geometry-q2', 'geometry-q3'],
+      statistics: ['statistics-q1', 'statistics-q2', 'statistics-q3'],
+      coordinate: ['coordinate-q1', 'coordinate-q2', 'coordinate-q3'],
+      wordproblems: ['wordproblems-q1', 'wordproblems-q2', 'wordproblems-q3']
+    };
+
+    const state = {
+      questions: {},
+      quiz: {}
+    };
+
+    function normalizeText(value) {
+      return value
+        .toLowerCase()
+        .trim()
+        .replace(/\$/g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/\s*pm/g, ' pm')
+        .replace(/\s*am/g, ' am');
+    }
+
+    function markQuestion(id, isCorrect) {
+      const prev = state.questions[id];
+      state.questions[id] = isCorrect;
+      updateProgress();
+      updateTopicStatuses();
+    }
+
+    function setFeedback(feedbackId, correct, correctMessage, wrongMessage) {
+      const box = document.getElementById(feedbackId);
+      box.className = 'feedback ' + (correct ? 'success' : 'error');
+      box.textContent = correct ? correctMessage : wrongMessage;
+    }
+
+    function checkQuestion(inputId, answer, feedbackId, hintId, acceptedAnswers = []) {
+      const input = document.getElementById(inputId);
+      const user = normalizeText(input.value);
+      const accepted = acceptedAnswers.map(normalizeText);
+      const isCorrect = accepted.includes(user) || user === normalizeText(answer);
+      markQuestion(inputId, isCorrect);
+      setFeedback(feedbackId, isCorrect, 'Correct!', 'Try again.');
+    }
+
+    function checkRadio(name, answer, feedbackId, hintId) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      const qid = name;
+      if (!checked) {
+        setFeedback(feedbackId, false, 'Correct!', 'Choose an answer first.');
+        return;
+      }
+      const isCorrect = checked.value === answer;
+      markQuestion(qid, isCorrect);
+      setFeedback(feedbackId, isCorrect, 'Correct!', 'Try again.');
+    }
+
+    function checkContains(inputId, requiredParts, feedbackId, hintId, requiresReason = false) {
+      const text = normalizeText(document.getElementById(inputId).value);
+      const isCorrect = requiredParts.some(part => text.includes(normalizeText(part)));
+      markQuestion(inputId, isCorrect);
+      setFeedback(feedbackId, isCorrect, 'Correct!', 'Try again.');
+    }
+
+    function toggleHint(hintId) {
+      const hint = document.getElementById(hintId);
+      hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function updateProgress() {
+      const answered = Object.keys(state.questions).length;
+      const correct = Object.values(state.questions).filter(Boolean).length;
+      const remaining = 21 - answered;
+      const percent = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+
+      document.getElementById('correctCount').textContent = correct;
+      document.getElementById('answeredCount').textContent = answered;
+      document.getElementById('remainingCount').textContent = remaining;
+      document.getElementById('percentCount').textContent = percent + '%';
+      document.getElementById('progressBar').style.width = Math.round((answered / 21) * 100) + '%';
+    }
+
+    function updateTopicStatuses() {
+      Object.keys(topicQuestionIds).forEach(topic => {
+        const ids = topicQuestionIds[topic];
+        let correct = 0;
+        ids.forEach(id => {
+          if (state.questions[id] === true) correct++;
+        });
+        const radioNames = {
+          ratios: 'ratios-q2', rational: 'rational-q2', equations: 'equations-q2', geometry: 'geometry-q2', statistics: 'statistics-q2', coordinate: 'coordinate-q2', wordproblems: 'wordproblems-q2'
+        };
+        const radioName = radioNames[topic];
+        if (state.questions[radioName] === true) {
+          // already counted through radio key, not ids list, so add it in
+          if (!ids.includes(radioName)) correct++;
+        }
+        document.getElementById('status-' + topic).textContent = correct + ' of 3 correct';
+      });
+    }
+
+    function resetTopic(topic) {
+      const section = document.getElementById(topic);
+      section.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
+      section.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+      section.querySelectorAll('.feedback').forEach(el => {
+        el.textContent = '';
+        el.className = 'feedback';
+      });
+      section.querySelectorAll('.hint').forEach(el => el.style.display = 'none');
+
+      const questionKeys = [
+        ...topicQuestionIds[topic],
+        topic + '-q2'
+      ];
+
+      questionKeys.forEach(key => {
+        delete state.questions[key];
+      });
+
+      updateProgress();
+      updateTopicStatuses();
+    }
+
+    function gradeQuiz() {
+      const answers = [
+        { id: 'quiz1', accepted: ['60'] },
+        { id: 'quiz2', accepted: ['5'] },
+        { id: 'quiz3', accepted: ['5'] },
+        { id: 'quiz4', accepted: ['13'] },
+        { id: 'quiz5', accepted: ['10'] },
+        { id: 'quiz6', accepted: ['2'] },
+        { id: 'quiz7', accepted: ['20', '$20'] }
+      ];
+
+      let score = 0;
+      answers.forEach(item => {
+        const value = normalizeText(document.getElementById(item.id).value);
+        if (item.accepted.map(normalizeText).includes(value)) score++;
+      });
+
+      const q8 = document.querySelector('input[name="quiz8"]:checked');
+      if (q8 && q8.value === 'false') score++;
+
+      const results = document.getElementById('quizResults');
+      const percent = Math.round((score / 8) * 100);
+      let message = '';
+
+      if (score === 8) {
+        message = 'Outstanding work! You are showing strong MCAP readiness.';
+      } else if (score >= 6) {
+        message = 'Nice job! You are on the right track. Review a few weak spots and keep going.';
+      } else if (score >= 4) {
+        message = 'Good start. Review the examples and try the practice again to build confidence.';
+      } else {
+        message = 'Keep practicing. Go topic by topic, use the hints, and try the quiz again.';
+      }
+
+      results.style.display = 'block';
+      results.innerHTML = '<h3 style="margin-top:0; color:#432c77;">Your Final Quiz Score: ' + score + ' / 8 (' + percent + '%)</h3><p style="margin-bottom:0;">' + message + '</p>';
+    }
+
+    function resetQuiz() {
+      for (let i = 1; i <= 7; i++) {
+        document.getElementById('quiz' + i).value = '';
+      }
+      document.querySelectorAll('input[name="quiz8"]').forEach(el => el.checked = false);
+      const results = document.getElementById('quizResults');
+      results.style.display = 'none';
+      results.innerHTML = '';
+    }
+
+    updateProgress();
+    updateTopicStatuses();
+  </script>
+</body>
+</html>
